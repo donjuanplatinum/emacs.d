@@ -37,6 +37,7 @@
 
 ;; Tools
 (require 'init-git)
+(require 'init-undo-tree)
 ;; user config
 (load (expand-file-name "my-conf.el" user-emacs-directory))
 ;;; End of require

@@ -137,6 +137,12 @@ We use =blamer= to show git-blame.
 | C-x v s                   | stage current hunk.                           |
 | C-x v r                   | revert current hunk                                 |
 | C-x p/C-x n               | jump to previous/next hunk                      |
+*** undo-tree
+We use =undo-tree= to replace the original =undo= in emacs.
+
+It will show a whole edit tree.
+
+Just type: ~C-x u~.
 ** Misc
 *** ace-window
 the ~other-window (C-x o)~ command is great, but when buffers
