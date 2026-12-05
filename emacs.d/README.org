@@ -137,4 +137,14 @@ We use =blamer= to show git-blame.
 | C-x v s                   | stage current hunk.                           |
 | C-x v r                   | revert current hunk                                 |
 | C-x p/C-x n               | jump to previous/next hunk                      |
+** Misc
+*** ace-window
+the ~other-window (C-x o)~ command is great, but when buffers
 
+are more than 2, we want a fast command which can switch to the
+
+window quickly, thats what =ace-window= do. Just type ~M-o~,
+
+and will show a number on every window. Type number and will switch
+
+to that window.
