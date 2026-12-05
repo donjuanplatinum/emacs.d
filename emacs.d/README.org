@@ -7,13 +7,14 @@
 You can type ~C-c C-v t~ to make some default configs to =my-conf.el=.
 ** bindings
 Basic bindings.
-| Key binding | Description                 |
-| C-c r       | Start mark. As same as C-@. |
-| C-x C-b     | ibuffer                     |
-| C-x b       | consult-buffer              |
-| M-g g       | consult-goto-line           |
-| M-y         | consult-yank-pop            |
-| C-s         | consult-line                |
+| Key binding | Description                                            |
+| C-c r       | Start mark. As same as C-@.                            |
+| C-x C-b     | ibuffer                                                |
+| C-x b       | consult-buffer                                         |
+| M-g g       | consult-goto-line                                      |
+| M-y         | consult-yank-pop                                       |
+| C-s         | consult-line                                           |
+| M-o         | ace-window. Which can change the window with a number. |
 ** user config
 There is a ~my-conf.el~ configuration file. You can add your own
 configs here such
