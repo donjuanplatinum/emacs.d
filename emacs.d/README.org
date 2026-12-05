@@ -52,7 +52,11 @@ You should add ~Gnus~ config at ~my-conf.el~ like:
         '((nnimap ...)))
   ;; Set smtp
   (setq message-send-mail-function 'smtpmail-send-it
-        smtpmail-default-smtp-server "imap.xxx.org")
+      smtpmail-default-smtp-server "smtp.xxx.org"
+      smtpmail-smtp-service 465
+      smtpmail-stream-type 'ssl
+      smtpmail-smtp-user "xxx@xxx.org")
+
   ;; Archive outgoing email in Sent folder
   (setq gnus-message-archive-method '(nnimap "xxx.org")
       gnus-message-archive-group "[xxxorg]/Sent Mail")
