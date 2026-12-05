@@ -19,6 +19,7 @@
 (require 'init-savehist)
 (require 'init-recentf)
 (require 'init-gnus)
+(require 'init-battery)
 ;; Now we need `package'.
 (require 'package)
 (package-initialize)
