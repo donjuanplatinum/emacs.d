@@ -9,6 +9,7 @@
 (add-to-list 'load-path (expand-file-name "lisp/search" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/tools" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/misc" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp/lang" user-emacs-directory))
 ;;; Require
 ;; Basic
 (require 'basic-key)
@@ -38,6 +39,8 @@
 ;; Tools
 (require 'init-git)
 (require 'init-undo-tree)
+;; Lang
+(require 'init-md)
 ;; user config
 (load (expand-file-name "my-conf.el" user-emacs-directory))
 ;;; End of require

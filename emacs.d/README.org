@@ -154,3 +154,7 @@ window quickly, thats what =ace-window= do. Just type ~M-o~,
 and will show a number on every window. Type number and will switch
 
 to that window.
+** Lang
+Languages configs.
+*** Markdown
+We use =markdown-mode= when open ~.md~ or ~.markdown~.
