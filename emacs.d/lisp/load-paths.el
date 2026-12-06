@@ -10,6 +10,7 @@
 (add-to-list 'load-path (expand-file-name "lisp/tools" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/misc" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/lang" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp/input-method" user-emacs-directory))
 ;;; Require
 ;; Basic
 (require 'basic-key)
@@ -41,6 +42,8 @@
 (require 'init-undo-tree)
 ;; Lang
 (require 'init-md)
+;; Input method
+(require 'init-rime)
 ;; user config
 (load (expand-file-name "my-conf.el" user-emacs-directory))
 ;;; End of require

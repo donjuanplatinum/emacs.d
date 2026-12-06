@@ -158,3 +158,17 @@ to that window.
 Languages configs.
 *** Markdown
 We use =markdown-mode= when open ~.md~ or ~.markdown~.
+** Input method
+We use =Rime= as the input-method.
+
+So you need to install =librime= first.
+
+For example in Gentoo:
+
+#+begin_src shell
+emerge -v app-i18n/librime::gentoo
+#+end_src
+
+You could type ~C-\~ to ~toggle-input-method~.
+
+At first time, ~librime~ will initial for a while.
