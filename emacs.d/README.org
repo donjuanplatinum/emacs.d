@@ -172,3 +172,8 @@ emerge -v app-i18n/librime::gentoo
 You could type ~C-\~ to ~toggle-input-method~.
 
 At first time, ~librime~ will initial for a while.
+
+- Attention: As default, we use some common dir like
+  ~\~/.local/share/fcitx5/rime~ as =rime-user-data-dir=,
+Because which can use your user config. If this directory is not
+valid, we will use ~\~/user-emacs-directory/rime~ as default.
