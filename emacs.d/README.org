@@ -20,6 +20,19 @@ There is a ~my-conf.el~ configuration file. You can add your own
 configs here such
 
 as Gnus, signature....
+
+*** only-original-packages
+If you want to only use =original-packages= and dont want to download
+
+packages in ELPA. You can add:
+
+#+begin_src emacs-lisp
+  (setq only-original-packages t)
+#+end_src
+
+And only will set some key bindings and enable some original packages
+
+like =ibuffer=, =completion-preview-mode=.
 * packages
 ** Original
 Emacs original packages which are enabled.

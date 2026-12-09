@@ -16,6 +16,11 @@
 			 ("nongnu-mirror" . "https://mirrors.ustc.edu.cn/elpa/nongnu/")
 			 ("org-mirror" . "https://mirrors.ustc.edu.cn/elpa/org/")))
 
+(defcustom only-original-packages nil
+  "Wheter to load only packages originally distributed with Emacs."
+  :type 'boolean
+  :group 'convenience)
+
 ;;; Load lisp files.
 (add-to-list 'load-path (expand-file-name
 			 "lisp" user-emacs-directory))
