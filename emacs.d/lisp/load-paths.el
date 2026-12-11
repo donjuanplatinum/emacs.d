@@ -42,7 +42,7 @@
 
   ;; Misc
   (require 'init-ace-window)
-
+  (require 'init-keycast)
   ;; Tools
   (require 'init-git)
   (require 'init-undo-tree)
