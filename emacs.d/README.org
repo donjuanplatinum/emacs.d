@@ -78,6 +78,12 @@ You should add ~Gnus~ config at ~my-conf.el~ like:
   (setq mail-signature-file (expand-file-name "signature" user-emacs-directory))
   (provide 'my-conf)
 #+end_src
+*** which-key
+We use =which-key=, it will shows a helpful buffer when you type
+
+some prefix key like ~C-x~. It will show all the commands and comments
+
+for the key with this prefix like ~C-x a~, ~C-x C-x~.
 ** completion and minibuffer
 *** minibuffer completion
 We use ~vertico~ as the completion front-end such as ~M-x~,

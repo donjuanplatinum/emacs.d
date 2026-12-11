@@ -26,6 +26,7 @@
 (require 'init-recentf)
 (require 'init-gnus)
 (require 'init-battery)
+(require 'init-which-key)
 
 (unless only-original-packages
   ;; Now we need `package'.
