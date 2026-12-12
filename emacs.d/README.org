@@ -198,3 +198,16 @@ At first time, ~librime~ will initial for a while.
   ~\~/.local/share/fcitx5/rime~ as =rime-user-data-dir=,
 Because which can use your user config. If this directory is not
 valid, we will use ~\~/user-emacs-directory/rime~ as default.
+** dbg
+Packages for debug.
+*** benchmark-init
+To enable that, you need to add
+
+#+begin_src emacs-lisp
+  (setq only-original-packages nil)
+  (setq enable-benchmark-init t)
+#+end_src
+
+to your =my-conf.el=.
+
+To show the durations-tree, type ~benchmark-init/show-durations-tree~.

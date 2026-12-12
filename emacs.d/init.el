@@ -21,6 +21,11 @@
   :type 'boolean
   :group 'convenience)
 
+(defcustom use-benchmark-init nil
+  "Wheter to enable benchmark-init.  To enable that, `only-original-packages' must set to `nil'."
+  :type 'boolean
+  :group 'convenience)
+
 ;;; Load lisp files.
 (add-to-list 'load-path (expand-file-name
 			 "lisp" user-emacs-directory))

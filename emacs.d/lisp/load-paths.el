@@ -11,6 +11,7 @@
 (add-to-list 'load-path (expand-file-name "lisp/misc" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/lang" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/input-method" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp/dbg" user-emacs-directory))
 ;;; Require
 
 ;; user config
@@ -20,6 +21,15 @@
 (require 'basic-key)
 (require 'basic-conf)
 
+(if (and use-benchmark-init
+	 (not only-original-packages))
+    (progn (require 'package)
+	   (package-initialize)
+	   (use-package benchmark-init
+	     :ensure t
+	     :config
+	     ;; To disable collection of benchmark data after init is done.
+	     (add-hook 'after-init-hook 'benchmark-init/deactivate))))
 ;; Emacs original
 (require 'init-ibuffer)
 (require 'init-savehist)
@@ -30,8 +40,11 @@
 
 (unless only-original-packages
   ;; Now we need `package'.
-  (require 'package)
-  (package-initialize)
+  (if (not use-benchmark-init)
+      (progn
+	(require 'package)
+	(package-initialize)))
+
 
   ;; Completion
   (require 'init-orderless)
