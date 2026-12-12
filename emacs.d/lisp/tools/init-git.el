@@ -28,7 +28,8 @@
   :config (global-git-gutter-mode +1))
 
 (use-package blamer
-  :defer nil
+  :defer t
+  :hook (prog-mode . blamer-mode)
   :custom
   (blamer-idle-time 2)
   (blamer-min-offset 70)
