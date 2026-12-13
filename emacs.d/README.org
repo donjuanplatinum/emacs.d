@@ -8,7 +8,7 @@ You can type ~C-c C-v t~ in the org readme to make some default configs to =my-c
 ** bindings
 Basic bindings.
 | Key binding | Description                                            |
-| C-c c       | Start mark. As same as C-@.                            |
+| C-c r       | Start mark. As same as C-@.                            |
 | C-x C-b     | ibuffer                                                |
 | C-x b       | consult-buffer                                         |
 | M-g g       | consult-goto-line                                      |
