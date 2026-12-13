@@ -4,11 +4,11 @@
 #+DATE: 2026/12/2
 
 * Intruduction
-You can type ~C-c C-v t~ to make some default configs to =my-conf.el=.
+You can type ~C-c C-v t~ in the org readme to make some default configs to =my-conf.el=.
 ** bindings
 Basic bindings.
 | Key binding | Description                                            |
-| C-c r       | Start mark. As same as C-@.                            |
+| C-c c       | Start mark. As same as C-@.                            |
 | C-x C-b     | ibuffer                                                |
 | C-x b       | consult-buffer                                         |
 | M-g g       | consult-goto-line                                      |
