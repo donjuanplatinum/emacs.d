@@ -57,9 +57,11 @@
   ;; Misc
   (require 'init-ace-window)
   (require 'init-keycast)
+
   ;; Tools
   (require 'init-git)
   (require 'init-undo-tree)
+  (require 'init-quick-sdcv)
 
   ;; Lang
   (require 'init-md)

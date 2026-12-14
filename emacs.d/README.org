@@ -162,6 +162,21 @@ We use =undo-tree= to replace the original =undo= in emacs.
 It will show a whole edit tree.
 
 Just type: ~C-x u~.
+*** quick-sdcv
+We use =quick-sdcv= for searching dictionary.
+
+| Key binding | Description                            |
+| M-s p       | Search the word at point region.       |
+| M-s i       | Search the word and ask for your type. |
+To use it, we need to install =sdcv= and download dictionary.
+
+For example in Gentoo GNU/Linux.
+
+#+begin_src shell
+  emerge -v app-text/dictd app-dicts/stardict-langdao-zh-en-gb app-dicts/stardict-langdao-en-zh-gb
+#+end_src
+
+
 ** Misc
 *** ace-window
 the ~other-window (C-x o)~ command is great, but when buffers
