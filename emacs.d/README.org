@@ -151,9 +151,10 @@ imap folder.
   	       ;; The imap folder you want to split.
   	       (nnimap-inbox '("INBOX" "INBOX-2"))
   	       (nnimap-split-fancy
-  		'(| ("List-Id" "<bug-gnu-emacs\\.gnu\\.org>" "bug-emacs")
+  		(| ("List-Id" "<bug-gnu-emacs\\.gnu\\.org>" "bug-emacs")
   		    ("List-Id" "<bug-hurd\\.gnu\\.org" "bug-hurd"
-  		     "INBOX")))))
+  		     "INBOX")))
+  	       (nnimap-split-methods 'nnmail-split-fancy)))
 #+end_src
 ***** TODO agent
 **** introduction
