@@ -34,10 +34,10 @@
 (require 'init-ibuffer)
 (require 'init-savehist)
 (require 'init-recentf)
-(require 'init-gnus)
 (require 'init-battery)
 (require 'init-which-key)
-
+(require 'init-smtpmail)
+(require 'init-gnus)
 (unless only-original-packages
   ;; Now we need `package'.
   (if (not use-benchmark-init)
