@@ -22,5 +22,11 @@
       ("Org"
        (mode . org-mode))
       ("Dired"
-       (mode . dired-mode))))))
+       (mode . dired-mode))
+      ("Gnus"
+       (or
+	(mode . gnus-group-mode)
+	(mode . gnus-article-mode)
+	(mode . gnus-summary-mode)
+	(mode . message-mode)))))))
 (provide 'init-ibuffer)
