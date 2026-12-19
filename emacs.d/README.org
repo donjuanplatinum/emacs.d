@@ -33,6 +33,36 @@ packages in ELPA. You can add:
 And only will set some key bindings and enable some original packages
 
 like =ibuffer=, =completion-preview-mode=.
+*** use-benchmark-init
+Whether to enable =benchmark-init=.
+
+You can add:
+
+#+begin_src emacs-lisp
+  (setq use-benchmark-init t)
+#+end_src
+*** gnus-renew-mail-time
+The time distance to rescan new mail in gnus.
+
+Default to 10 minutes.
+
+For example:
+
+#+begin_src emacs-lisp
+  (setq gnus-renew-mail-time 60)
+#+end_src
+*** mail-smtp-server
+smtp server.
+
+#+begin_src emacs-lisp
+  (setq mail-smtp-server "user@example.org")
+#+end_src
+*** mail-smtp-user
+smtp user.
+
+#+begin_src emacs-lisp
+  (setq mail-smtp-user "user")
+#+end_src
 * packages
 ** Original
 Emacs original packages which are enabled.
@@ -42,19 +72,30 @@ We use ~ibuffer~ instead of ~list-buffers~.
 | Key binding | Description                      |
 | / R         | sort and catogorize the buffers. |
 *** Gnus/smtp
-:PROPERTIES:
-:HEADER-ARGS: :tangle my-conf.el :mkdirp yes
-:END:
+Emacs original news/mail reader in pure elisp.
+
+I'll introduce lots of things at this section, because =Gnus= has lots
+of features and configurations.
+**** configuration
 We use ~Gnus~ as the mail client.
 
-You should add ~Gnus~ config at ~my-conf.el~ like:
+***** general config
+You should add general mail config at =my-conf.el= like:
 
 #+begin_src emacs-lisp
-  ;;; my-conf.el --- user config  -*- lexical-binding: t; -*-
   ;; As the name like yourname <Your address> in message-mode.
   (setq user-full-name "Your name"
         user-mail-address "Your address")
-  (setq gnus-select-method
+
+  ;; If you have a signature you can put it on $emacs_home/signature
+  (setq mail-signature-file (expand-file-name "signature" user-emacs-directory))
+#+end_src
+
+You should add ~Gnus~ config at =/home/user/.gnus.el= like:
+
+#+begin_src emacs-lisp
+  ;;; .gnus.el --- gnus config  -*- lexical-binding: t; -*-
+    (setq gnus-select-method
         '(nnimap "mail-supporter"
   	       (nnimap-address "imap.xxx.org")
   	       (nnimap-server-port 993)
@@ -62,28 +103,110 @@ You should add ~Gnus~ config at ~my-conf.el~ like:
   	       (nnimap-user "xxx@xxx.org")
   	       (nnimap-authenticator login)))
   ;; You can also add second server
-  (setq gnus-secondary-seelect-methods
+  (setq gnus-secondary-select-methods
         '((nnimap ...)))
-  ;; Set smtp
-  (setq message-send-mail-function 'smtpmail-send-it
-      smtpmail-default-smtp-server "smtp.xxx.org"
-      smtpmail-smtp-service 465
-      smtpmail-stream-type 'ssl
-      smtpmail-smtp-user "xxx@xxx.org")
+
 
   ;; Archive outgoing email in Sent folder
   (setq gnus-message-archive-method '(nnimap "xxx.org")
       gnus-message-archive-group "[xxxorg]/Sent Mail")
-  ;; If you have a signature you can put it on $emacs_home/signature
-  (setq mail-signature-file (expand-file-name "signature" user-emacs-directory))
-  (provide 'my-conf)
+
+  ;; To enable notification in desktop.
+  (require 'gnus-notifications)
+  (add-hook 'gnus-after-getting-new-news-hook #'gnus-notifications)
+  ;; Auto rescan new mails.
+  (gnus-demon-init)
+  (gnus-demon-add-handler 'gnus-demon-scan-news gnus-renew-mail-time nil)
 #+end_src
+***** demon
+=gnus= can also enable a daemon.
+
+To enable notification, you need to set the group level.  Because
+gnus only emit notifications for level <= ~GNUS-NOTIFICATIONS-MINIMUM-LEVEL~.
+
+To my recommend, just set the group level you want to get notification to 1.
+
+You could set the time distance with ~gnus-renew-mail-time~ in =my-conf.el= (notice: not .gnus.el):
+
+#+begin_src emacs-lisp
+  ;; Every 60 minutes.
+  (setq gnus-renew-mail-time 60)
+#+end_src
+***** split
+You also can use =gnus= to execute the mail splitting.
+
+You need to add some configs in =nnimap= at =.gnus.el=
+
+This is an example: split some mailing list from =INBOX= and =INBOX-2= into the mailing list
+
+imap folder.
+#+begin_src emacs-lisp
+  (setq gnus-select-method
+    '(nnimap "mail-supporter"
+  	       (nnimap-address "imap.xxx.org")
+  	       (nnimap-server-port 993)
+  	       (nnimap-stream ssl)
+  	       (nnimap-user "xxx@xxx.org")
+  	       (nnimap-authenticator login)
+  	       ;; The imap folder you want to split.
+  	       (nnimap-inbox '("INBOX" "INBOX-2"))
+  	       (nnimap-split-fancy
+  		'(| ("List-Id" "<bug-gnu-emacs\\.gnu\\.org>" "bug-emacs")
+  		    ("List-Id" "<bug-hurd\\.gnu\\.org" "bug-hurd"
+  		     "INBOX")))))
+#+end_src
+***** TODO agent
+**** introduction
+***** basic mail operations
+=Gnus= is unlike most clients, it originated from a usenet-style newsreader.
+
+So the default behaviors are different:
+
+- When entering a group, only unread or ticked articles are shown,
+   all other articles are hidden.
+
+So I list some useful key bindings which are always been used for mail.
+
+You may very doubt about:
+
+- Why some groups like =INBOX= not show in the group buffer?
+
+  Just type ~L~, or type ~S l~ to set some groups levels to lower.
+  
+- Why not shows all the mails in mailbox?
+
+  You can type ~C-u RET~ to enter the group, or type ~G p~ and add ~(display . all)~ to the
+  group to make it always shows all the mails.
+
+- How to fetch new mails?
+
+  Type ~M-g~
+  
+| Key binding | Buffer | Description                                                  |
+| G p         | Group  | edit-group-parameters                                        |
+| L           | Group  | list all the groups even if it dont have unread mail         |
+| M-g         | Group  | scan this group to fetch new mails                           |
+| C-u RET     | Group  | Enter the group and show all the mails whatever it is unread |
+| S l         | Group  | Set group level                                              |
+
 *** which-key
 We use =which-key=, it will shows a helpful buffer when you type
 
 some prefix key like ~C-x~. It will show all the commands and comments
 
 for the key with this prefix like ~C-x a~, ~C-x C-x~.
+
+*** smtpmail
+smtp client for GNU Emacs.
+
+Type ~C-x m~ to enter =Message mode= and write mail then type ~C-c C-c~ to send.
+
+You need to custom =mail-smtp-user= and =mail-smtp-server= in =my-conf.el=.
+
+#+begin_src emacs-lisp
+  (setq mail-smtp-user "user@example.org"
+        mail-smtp-server "smtp.example.org")
+#+end_src
 ** completion and minibuffer
 *** minibuffer completion
 We use ~vertico~ as the completion front-end such as ~M-x~,
@@ -175,7 +298,6 @@ For example in Gentoo GNU/Linux.
 #+begin_src shell
   emerge -v app-text/dictd app-dicts/stardict-langdao-zh-en-gb app-dicts/stardict-langdao-en-zh-gb
 #+end_src
-
 
 ** Misc
 *** ace-window

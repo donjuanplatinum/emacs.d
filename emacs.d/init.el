@@ -26,6 +26,21 @@
   :type 'boolean
   :group 'convenience)
 
+(defcustom gnus-renew-mail-time 10
+  "How often to renew mail (in minutes)."
+  :type 'integer
+  :group 'gnus)
+
+(defcustom mail-smtp-server nil
+  "Smtp server for smtpmail"
+  :type 'string
+  :group 'smtpmail)
+
+(defcustom mail-smtp-user nil
+  "Smtp user for smtpmail"
+  :type 'string
+  :group 'smtpmail)
+
 ;;; Load lisp files.
 (add-to-list 'load-path (expand-file-name
 			 "lisp" user-emacs-directory))
