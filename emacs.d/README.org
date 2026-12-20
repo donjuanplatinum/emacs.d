@@ -349,3 +349,142 @@ To enable that, you need to add
 to your =my-conf.el=.
 
 To show the durations-tree, type ~benchmark-init/show-durations-tree~.
+** Org
+Org has an abundance of features for your life, notes, calender, math...
+
+Now I give the =org-mode= key bindings summary.  If you feel confused by this all listed table,
+
+you can just skip it and look the detailed introduce after this table.  They are kind enough.  :)
+
+| Key Binding | Description                                                                            |
+| C-c o i     | clock-in, start to record time of the task.                                            |
+| C-c o o     | clock-out, finalize the record.                                                        |
+| C-c o p     | property actions. Set,Delete...                                                        |
+| C-c o t     | insert #+begin_xxx template                                                            |
+| C-c o s     | Mark this content as *schedule*                                                        |
+| C-c o n     | Add a *note* for the content, it is enabled when you mark =TODO= as =DONE= by default. |
+| C-c C-t     | Mark as =TODO= or =DONE= or other todo state.                                          |
+| C-c C-l     | Add or Edit a *link*                                                                   |
+| C-c o a     | Open the *Org Agenda*                                                                  |
+| C-c \       | match org tags                                                                 |
+*** Basic
+Basic =org-mode= usage.
+
+**** Mark
+#+begin_src org
+  0. original 原始: abc
+  1. bold 粗体: *abc*
+  2. italic 斜体: /abc/
+  3. 等宽: =abc=
+  4. code: ~abc~
+#+end_src
+
+**** Link
+You can type ~C-c C-l~ to =edit= or =insert= link.
+
+Like this:
+
+- a link to GNU Emacs website: [[https://www.gnu.org/software/emacs][Emacs]]
+- a link to the =init.el=: [[file:init.el][init file]]
+
+You can type ~C-c C-o~ to open the link.
+**** Head
+#+begin_src org
+ * Head 1
+ ** Head 1_1
+ * Head 2
+#+end_src
+**** List
+#+begin_src org
+- first
+  - first_1
+  - first_2
+1. one
+2. two
+#+end_src
+*** Tags and Property
+=org= supports *Headline Tags* and *File Tags* and *Property*.
+
+For example, you can mark ~:drill~ to headline which you want to use =org-drill= to review.
+
+And also mark as ~:algebra:~.
+
+#+begin_src org
+  * Caculate 1 + 1 :drill:algebra:
+  * Why a > b :drill:analysis:
+#+end_src
+
+Then you can type ~C-c \~ to match the tag such as ~algebra~.
+
+You can type ~C-c o p~ to set =property= for headline:
+
+#+begin_src org
+  * Do homework
+  :PROPERTIES:
+  :STYLE: habit
+  :END:
+#+end_src
+
+We will introduce =habit= later.
+*** Habit and Schedule
+We can mark a headline as =habit= and =schedule=.
+
+They can be used with =agenda=.
+
+To mark a headline =habit=, you can type ~C-c o p~ and type ~STYLE~ and type ~habit~.
+
+To mark a headline =schedule=, you can type ~C-c o s~ and Emacs will ask you the day and time.
+
+**** TODO Schedule and Todo
+There are lots of format for =schedule='s time such as ~<2026-1-1>~ or ~[2026-1-1]~
+*** Agenda
+Agenda is very useful and powerful to *manage your daliy life*.
+
+In this section, there are lots of contents will be introduced.
+
+However, if you can master the agenda, you will get better to manage your life.
+
+Agenda can be use with =Habit= and =Schedule=.
+
+First, you need to custom the =org-agenda-files=.  Add it to your [[file:my-conf.el][my-conf.el]] like this.
+
+#+begin_src emacs-lisp
+  (setq org-agenda-files '("~/org/habits.org"
+  			 "~/org/daliy.org"))
+#+end_src
+
+Then add some daliy habit or schedule like that:
+
+#+begin_src org
+  * TODO Do homework
+SCHEDULED: <2026-12-21 一 +1d>
+:PROPERTIES:
+:STYLE:    habit
+:LAST_REPEAT: [2026-12-20 日 23:57]
+:END:
+#+end_src
+
+Then type ~C-c o a~ to open agenda.  You will see all these schedule or habits.
+
+You can type ~C-c C-t~ to finish the todo, ~C-c C-i~ to clock in and ~C-c C-o~ to clock out.
+
+Org will use these records to record your habits and schedule.  They will show in your agenda.
+
+You can also see the past states of them in agenda.
+
+So, use agenda to get your daliy life better! :)
+
+Record your birthday, your girlfirend's birthday, your deadline, your daliy habits...
+*** drill
+Drill is a useful package to review or recall the org contents.
+
+Just mark them as ~:drill~ such as
+
+#+begin_src org
+  * Why is 1+1=2 :drill:
+  ** Answer
+  ...
+
+#+end_src
+
+Then type ~org-drill~ in this buffer.
