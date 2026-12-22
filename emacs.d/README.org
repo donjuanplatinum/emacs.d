@@ -366,7 +366,7 @@ you can just skip it and look the detailed introduce after this table.  They are
 | C-c C-t     | Mark as =TODO= or =DONE= or other todo state.                                          |
 | C-c C-l     | Add or Edit a *link*                                                                   |
 | C-c o a     | Open the *Org Agenda*                                                                  |
-| C-c \       | match org tags                                                                 |
+| C-c \       | match org tags                                                                         |
 *** Basic
 Basic =org-mode= usage.
 
@@ -401,6 +401,11 @@ You can type ~C-c C-o~ to open the link.
   - first_2
 1. one
 2. two
+#+end_src
+**** Underline
+
+#+begin_src org
+  _abc_
 #+end_src
 *** Tags and Property
 =org= supports *Headline Tags* and *File Tags* and *Property*.
