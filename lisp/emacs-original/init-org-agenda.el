@@ -1,7 +1,6 @@
 ;;; init-org-agenda.el --- Org-agenda set. -*- no-byte-compile: t; lexical-binding: t -*-
 (use-package org-agenda
   :ensure nil
-  :after org
   :custom
   (org-agenda-files '("~/org/habits.org"
 		      "~/org/birth.org"
