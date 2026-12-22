@@ -12,6 +12,7 @@
 (add-to-list 'load-path (expand-file-name "lisp/lang" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/input-method" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lisp/dbg" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp/org" user-emacs-directory))
 ;;; Require
 
 ;; user config
@@ -38,8 +39,14 @@
 (require 'init-which-key)
 (require 'init-smtpmail)
 (require 'init-gnus)
+
+;;; Org
+(require 'init-org)
+(require 'init-org-agenda)
+
+
+;; Now we need `package'.
 (unless only-original-packages
-  ;; Now we need `package'.
   (if (not use-benchmark-init)
       (progn
 	(require 'package)
@@ -67,7 +74,10 @@
   (require 'init-md)
 
   ;; Input method
-  (require 'init-rime))
+  (require 'init-rime)
+
+  ;; Org
+  (require 'init-org-drill))
 
 ;;; End of require
 (provide 'load-path)
