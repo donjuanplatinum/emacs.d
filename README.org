@@ -3,7 +3,21 @@
 #+AUTHOR: Donjuanplatinum <donplat@barrensea.org>
 #+DATE: 2026/12/2
 
-* Intruduction
+* Information
+This is my GNU/Emacs Configure file.  It has been configured with some many features:
+
+- Basic configurations: ace-window, keycast, theme, Consult...
+- Completion: Vertico for minibuffer, corfu for in-buffer completion
+- mail client by Gnus
+- Org Mode
+  - Org Agenda, Schedule, Habits...
+  - Org drill
+  - Org capture
+- Input method: rime
+- Git features: magit
+- Dictionary: quick-sdcv
+- And so on...  
+* Basic Intruduction
 You can type ~C-c C-v t~ in the org readme to make some default configs to =my-conf.el=.
 ** bindings
 Basic bindings.
